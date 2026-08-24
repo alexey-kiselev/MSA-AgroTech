@@ -1,0 +1,10 @@
+{
+    "[plantuml]": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "jebbs.plantuml"
+    },
+    "[markdown]": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "yzhang.markdown-all-in-one"
+    }
+}

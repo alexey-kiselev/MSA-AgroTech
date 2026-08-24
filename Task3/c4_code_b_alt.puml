@@ -1,0 +1,27 @@
+@startuml C4_Диаграмма_кода_Платформа_мониторинга_скота_Вариант_Б_Альтернатива
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title C4 Диаграмма кода - Платформа мониторинга скота - Вариант Б (альтернатива)
+
+class FarmAgent {
+  +String farmId
+  +void connect()
+}
+
+class Camera {
+  +String cameraId
+  +String vendor
+  +void startStream()
+  +void stopStream()
+}
+
+class Frame {
+  +Date timestamp
+  +String cameraId
+}
+
+FarmAgent "1" -- "0..*" Camera : has
+Camera "1" -- "0..*" Frame : includes
+
+@enduml
