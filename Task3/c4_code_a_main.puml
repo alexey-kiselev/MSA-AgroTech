@@ -1,0 +1,33 @@
+@startuml C4_Диаграмма_кода_Платформа_мониторинга_скота_Вариант_А_Основной
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title C4 Диаграмма кода - Платформа мониторинга скота - Вариант А (основной)
+
+class User {
+  +String name
+  +String role
+  +void login()
+  +void checkAccess()
+}
+
+class Farm {
+  +String id
+  +String name
+  +Date lastSync
+  +void requestSync()
+}
+
+class Incident {
+  +String type
+  +String status
+  +Date createdAt
+  +Date closedt
+  +void open()
+  +void close()
+}
+
+User "1" -- "0..*" Farm : has
+Farm "1" -- "0..*" Incident : includes
+
+@enduml
